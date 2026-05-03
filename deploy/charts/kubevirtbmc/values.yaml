@@ -46,16 +46,16 @@ podLabels: {}
 
 podSecurityContext:
   runAsNonRoot: true
-  # fsGroup: 2000
+  seccompProfile:
+    type: RuntimeDefault
 
 securityContext:
   allowPrivilegeEscalation: false
   capabilities:
     drop:
-    - "ALL"
-  # readOnlyRootFilesystem: true
-  # runAsNonRoot: true
-  # runAsUser: 1000
+      - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
 
 service:
   metricsPort: 8443
